@@ -1,32 +1,22 @@
 # ChainPulse Intelligence
 
-Pay-per-request Base transaction intelligence for AI agents, automation workflows and developers. Designed for programmatic transaction reporting and batch analysis.
+On-demand mined Base transaction observations for AI agents and automation. [Live API](https://chainpulse-intelligence.risskit20.workers.dev/) · [OpenAPI](https://chainpulse-intelligence.risskit20.workers.dev/openapi.json) · [Agent guide](https://chainpulse-intelligence.risskit20.workers.dev/llms.txt).
 
-- **Live service:** https://chainpulse-intelligence.risskit20.workers.dev/
-- **Payment:** x402, USDC on Base (mainnet)
-- **Status:** public pilot; independent paid settlement verification is pending.
-- **Business contact:** businessaf.services@gmail.com
+**Payment:** x402 with native USDC on Base mainnet. An owner-funded live report purchase succeeded; independent customer purchases have not been verified. Solana payment support is in development, not live. Beta cap: 25 new authorizations per UTC day.
 
-## Available report pricing
+| Method | Endpoint | Price (USDC) |
+|---|---|---:|
+| GET | `/v1/head` | Free |
+| GET | `/v1/preview/{hash}` | Free |
+| POST | `/v1/report` | 0.02 |
+| POST | `/v1/batch` | 0.075 (2–5 unique hashes) |
 
-| Service | Advertised price |
-| --- | --- |
-| Individual transaction report | 0.02 USDC |
-| Batch report | 0.075 USDC |
+## Start without spending
 
-The individual report route is `GET /v1/report/{transaction_hash}`. Consult live documentation for supported inputs, batch request format and current quotes.
+```sh
+curl https://chainpulse-intelligence.risskit20.workers.dev/v1/head
+```
 
-## Integration workflow
+Check the free preview for the transaction before purchasing. POST `/v1/report` with a JSON object containing `hash`, or `/v1/batch` with a JSON `hashes` array. Consult OpenAPI for the exact input schema. An unsigned POST returns the payment quote; inspect it and use an authorized x402 client with the quoted spend cap. If settlement is pending, retry the identical signed request; never blindly sign a replacement. Reports include receipt status, observed confirmations, fee components, and ERC-20-style transfer events. They do not guarantee finality, identity, asset safety, or trading outcomes.
 
-1. Visit the service homepage to inspect the current API contract and preview options.
-2. Request the report for the relevant Base transaction hash without payment to obtain the HTTP 402 challenge.
-3. Inspect the payment requirements. Use an x402-compatible client and pay only within the user-authorized budget.
-4. Evaluate the returned report alongside source evidence and any uncertainty or unavailability.
-
-Avoid blind payment retries. Confirm settlement before purchasing again. Never share private keys, seed phrases or payment credentials with the service. Reports are informational and do not guarantee transaction safety, identity or investment outcomes.
-
-## Feedback
-
-Open an issue for integration questions or email businessaf.services@gmail.com. Include the endpoint, a public transaction hash if appropriate, and a redacted response. Do not include wallet secrets.
-
-This repository contains public integration documentation, not the proprietary server implementation.
+Questions: businessaf.services@gmail.com. This repository contains public integration documentation, not the proprietary server implementation.
