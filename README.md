@@ -2,7 +2,7 @@
 
 On-demand mined Base transaction observations for AI agents and automation. [Live API](https://chainpulse-intelligence.risskit20.workers.dev/) · [OpenAPI](https://chainpulse-intelligence.risskit20.workers.dev/openapi.json) · [Agent guide](https://chainpulse-intelligence.risskit20.workers.dev/llms.txt).
 
-**Payment:** x402 with native USDC on Base mainnet. An owner-funded live report purchase succeeded; independent customer purchases have not been verified. Solana payment support is in development, not live. Beta cap: 25 new authorizations per UTC day.
+**Payment:** x402 with native USDC on Base mainnet. Both paid routes passed owner-funded Coinbase CDP settlement and public validation, and both are indexed in public Bazaar. No independent customer purchases verified; curated inclusion pending. [Settlement evidence and reconciliation guide](https://github.com/businessafservices-sys/business-af-agent-utilities/blob/main/docs/receiptverify-integration-and-evidence.md). Solana payment support is in development, not live. Beta cap: 25 new authorizations per UTC day.
 
 | Method | Endpoint | Price (USDC) |
 |---|---|---:|
