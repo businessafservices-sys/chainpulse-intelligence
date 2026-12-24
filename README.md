@@ -2,6 +2,8 @@
 
 Decode a mined Base blockchain transaction hash into structured transaction status, receipt gas fee components, observed confirmations and ERC20-style transfer events for AI agents and automation. [Live API](https://chainpulse-intelligence.risskit20.workers.dev/) · [OpenAPI](https://chainpulse-intelligence.risskit20.workers.dev/openapi.json) · [Agent guide](https://chainpulse-intelligence.risskit20.workers.dev/llms.txt).
 
+**Developer evaluation:** [Try the free five-minute receipt evidence challenge](https://github.com/businessafservices-sys/business-af-agent-utilities/issues/1) using ChainPulse's public mined transaction preview alongside ReceiptVerify's historical finalized reference. No wallet or purchase needed for the free exercise. Developers integrating Base USDC payments are invited to share feedback.
+
 **Payment:** x402 with native USDC on Base mainnet. Both paid routes passed owner-funded Coinbase CDP settlement and public validation, and both are indexed in public Bazaar. No independent customer purchases verified; curated inclusion pending. [Settlement evidence and reconciliation guide](https://github.com/businessafservices-sys/business-af-agent-utilities/blob/main/docs/receiptverify-integration-and-evidence.md). Solana payment support is in development, not live. Beta cap: 25 new authorizations per UTC day.
 
 | Method | Endpoint | Price (USDC) |
