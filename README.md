@@ -20,3 +20,7 @@ curl https://chainpulse-intelligence.risskit20.workers.dev/v1/head
 Check the free preview for the transaction before purchasing. POST `/v1/report` with a JSON object containing `hash`, or `/v1/batch` with a JSON `hashes` array. Consult OpenAPI for the exact input schema. An unsigned POST returns the payment quote; inspect it and use an authorized x402 client with the quoted spend cap. If settlement is pending, retry the identical signed request; never blindly sign a replacement. Reports include receipt status, observed confirmations, fee components, and ERC-20-style transfer events. They do not guarantee finality, identity, asset safety, or trading outcomes.
 
 Questions: businessaf.services@gmail.com. This repository contains public integration documentation, not the proprietary server implementation.
+
+## Developer SDKs and MCP
+
+[Shared Python, JavaScript and no-spend MCP integration kit](https://github.com/businessafservices-sys/business-af-agent-utilities/tree/main/integration-kit) — including free ChainPulse head/preview, unsigned quotes, and explicit payment safeguards.
