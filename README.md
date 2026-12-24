@@ -1,6 +1,6 @@
 # ChainPulse Intelligence
 
-On-demand mined Base transaction observations for AI agents and automation. [Live API](https://chainpulse-intelligence.risskit20.workers.dev/) · [OpenAPI](https://chainpulse-intelligence.risskit20.workers.dev/openapi.json) · [Agent guide](https://chainpulse-intelligence.risskit20.workers.dev/llms.txt).
+Decode a mined Base blockchain transaction hash into structured transaction status, receipt gas fee components, observed confirmations and ERC20-style transfer events for AI agents and automation. [Live API](https://chainpulse-intelligence.risskit20.workers.dev/) · [OpenAPI](https://chainpulse-intelligence.risskit20.workers.dev/openapi.json) · [Agent guide](https://chainpulse-intelligence.risskit20.workers.dev/llms.txt).
 
 **Payment:** x402 with native USDC on Base mainnet. Both paid routes passed owner-funded Coinbase CDP settlement and public validation, and both are indexed in public Bazaar. No independent customer purchases verified; curated inclusion pending. [Settlement evidence and reconciliation guide](https://github.com/businessafservices-sys/business-af-agent-utilities/blob/main/docs/receiptverify-integration-and-evidence.md). Solana payment support is in development, not live. Beta cap: 25 new authorizations per UTC day.
 
@@ -10,6 +10,16 @@ On-demand mined Base transaction observations for AI agents and automation. [Liv
 | GET | `/v1/preview/{hash}` | Free |
 | POST | `/v1/report` | 0.02 |
 | POST | `/v1/batch` | 0.075 (2–5 unique hashes) |
+
+## Choose the right transaction API
+
+- **Decode a Base transaction hash:** use `/v1/report` for one mined transaction ($0.02 USDC). Inspect reported status, sender/recipient, observed confirmations, receipt fee components and ERC20-style transfer events.
+- **Batch blockchain transaction analysis:** use `/v1/batch` for two to five distinct mined Base hashes ($0.075 USDC); all must be available for a report. This is a limited paid beta, not an asset safety, identity or finality guarantee.
+- **Verify a USDC transfer against an expected financial ledger entry:** use [ReceiptVerify AF](https://github.com/businessafservices-sys/business-af-agent-utilities) instead. It matches finalized native USDC transfer evidence on Base against expected payer, recipient and amount.
+
+## Machine-readable marketplace discovery
+
+[Agent402 seller index](https://agent402.tools/api/index?seller=chainpulse-intelligence.risskit20.workers.dev) lists both paid routes. As a December 24, 2026 snapshot, the $0.02 report was callable through the introductory unproven routing lane; the $0.075 batch remained available to direct buyers but outside that lane. Check the live verdict; indexing and eligibility are not customer adoption, endorsement or a sales guarantee.
 
 ## Start without spending
 
