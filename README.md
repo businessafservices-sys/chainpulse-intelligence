@@ -4,7 +4,7 @@ Decode a mined Base blockchain transaction hash into structured transaction stat
 
 **Developer evaluation:** [Try the free five-minute receipt evidence challenge](https://github.com/businessafservices-sys/business-af-agent-utilities/issues/1) using ChainPulse's public mined transaction preview alongside ReceiptVerify's historical finalized reference. No wallet or purchase needed for the free exercise. Developers integrating Base USDC payments are invited to share feedback.
 
-**Payment:** x402 with native USDC on Base mainnet. Both paid routes passed owner-funded Coinbase CDP settlement and public validation, and both are indexed in public Bazaar. No independent customer purchases verified; curated inclusion pending. [Settlement evidence and reconciliation guide](https://github.com/businessafservices-sys/business-af-agent-utilities/blob/main/docs/receiptverify-integration-and-evidence.md). Solana payment support is in development, not live. Beta cap: 25 new authorizations per UTC day.
+**Payment:** x402 with native USDC on Base mainnet. Both paid routes passed owner-funded Coinbase CDP settlement and public validation, and both are indexed in public Bazaar. No independent ChainPulse purchases verified; curated inclusion pending. [Settlement evidence and reconciliation guide](https://github.com/businessafservices-sys/business-af-agent-utilities/blob/main/docs/receiptverify-integration-and-evidence.md). Solana payment support is in development, not live. Beta cap: 25 new authorizations per UTC day.
 
 | Method | Endpoint | Price (USDC) |
 |---|---|---:|
@@ -42,6 +42,7 @@ Questions: businessaf.services@gmail.com. This repository contains public integr
 - [Python SDK on PyPI](https://pypi.org/project/businessaf-agent-sdk/0.1.0/) — `python -m pip install businessaf-agent-sdk==0.1.0`
 - [JavaScript SDK on npm](https://www.npmjs.com/package/businessaf-agent-sdk/v/0.1.0) — `npm install businessaf-agent-sdk@beta` (currently resolves to 0.1.0; pin `@0.1.0` for reproducible installs).
 - [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.businessafservices-sys%2Fbusinessaf-agent-sdk) — `io.github.businessafservices-sys/businessaf-agent-sdk`, active v0.1.0; local stdio, free-only tools.
+- [MCPRush directory listing](https://mcprush.com/businessafservices-sys/business-af-and-chainpulse-no-spend-mcp) — independently imported local, no-spend MCP server v0.1.0; listing is unclaimed. Directory scanner results are not a security audit or endorsement.
 
 The shared SDK covers both APIs. It does not sign transactions or automatically spend; paid submissions require an external authorized signer and an explicit cap. The MCP server exposes free tools and unsigned quotes only. Public registry availability is not an endorsement, hosted MCP service, customer adoption, or production SLA.
 
