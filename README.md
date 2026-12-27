@@ -37,12 +37,16 @@ Questions: businessaf.services@gmail.com. This repository contains public integr
 
 [Shared Python, JavaScript and no-spend MCP integration kit](https://github.com/businessafservices-sys/business-af-agent-utilities/tree/main/integration-kit) — including free ChainPulse head/preview, unsigned quotes, and explicit payment safeguards.
 
+For payment workflow developers, [the new offline transfer-versus-invoice example](https://github.com/businessafservices-sys/business-af-agent-utilities/blob/main/integration-kit/examples/receipt-invoice-status.mjs) shows how to separate finalized ReceiptVerify evidence from an authoritative order link and hold duplicates. It is synthetic and no-spend; ChainPulse reports alone do not establish invoice payment.
+
 ## Public developer distribution — v0.1.0
 
 - [Python SDK on PyPI](https://pypi.org/project/businessaf-agent-sdk/0.1.0/) — `python -m pip install businessaf-agent-sdk==0.1.0`
 - [JavaScript SDK on npm](https://www.npmjs.com/package/businessaf-agent-sdk/v/0.1.0) — `npm install businessaf-agent-sdk@beta` (currently resolves to 0.1.0; pin `@0.1.0` for reproducible installs).
 - [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.businessafservices-sys%2Fbusinessaf-agent-sdk) — `io.github.businessafservices-sys/businessaf-agent-sdk`, active v0.1.0; local stdio, free-only tools.
 - [MCPRush directory listing](https://mcprush.com/businessafservices-sys/business-af-and-chainpulse-no-spend-mcp) — independently imported local, no-spend MCP server v0.1.0; listing is unclaimed. Directory scanner results are not a security audit or endorsement.
+
+- [M8ven Trust Index](https://m8ven.ai/mcp/businessafservices-sys/business-af-agent-utilities) — the shared source repository is a Verified Publisher as of Dec 26, 2026. Grade C (Emerging), no concerning findings in the Dec 24 code snapshot. This is a repository ownership check and source snapshot, not certification of an installed package. The source now includes explicit safety annotations for all eight MCP tools, but the published 0.1.0 package remains unchanged.
 
 The shared SDK covers both APIs. It does not sign transactions or automatically spend; paid submissions require an external authorized signer and an explicit cap. The MCP server exposes free tools and unsigned quotes only. Public registry availability is not an endorsement, hosted MCP service, customer adoption, or production SLA.
 
