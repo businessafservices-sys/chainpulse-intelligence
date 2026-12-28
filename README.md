@@ -6,21 +6,24 @@ Decode a mined Base blockchain transaction hash into structured transaction stat
 
 **Developer evaluation:** [Try the free five-minute receipt evidence challenge](https://github.com/businessafservices-sys/business-af-agent-utilities/issues/1) using ChainPulse's public mined transaction preview alongside ReceiptVerify's historical finalized reference. No wallet or purchase needed for the free exercise. Developers integrating Base USDC payments are invited to share feedback.
 
-**Payment:** x402 with native USDC on Base mainnet. Both paid routes passed owner-funded Coinbase CDP settlement and public validation, and both are indexed in public Bazaar. One independent automated paid ChainPulse Report evaluation verified; no recurring commercial customer confirmed. Curated inclusion pending. [Settlement evidence and reconciliation guide](https://github.com/businessafservices-sys/business-af-agent-utilities/blob/main/docs/receiptverify-integration-and-evidence.md). Solana payment support is in development, not live. Beta cap: 25 new authorizations per UTC day.
+**Payment:** x402 with native USDC on Base mainnet. Both paid routes passed owner-funded Coinbase CDP settlement and public validation, and both are indexed in public Bazaar. One independent automated paid ChainPulse Report evaluation verified; no recurring commercial customer confirmed. Curated inclusion pending. [Settlement evidence and reconciliation guide](https://github.com/businessafservices-sys/business-af-agent-utilities/blob/main/docs/receiptverify-integration-and-evidence.md). Solana payment support is in development, not live. Beta cap: 100 new authorizations per UTC day, 700 per UTC month.
 
-**Independent paid delivery:** On Dec 27, 2026, AgenticRouter purchased a report for 0.02 native Base USDC and marked the answer VALID. [Router paid check](https://agenticrouter.io/apis/chainpulse-validated-transaction-intelligence-report-256ce80752f9c6770d9c664b8459386538680a8ea46bc98f4d4f6eb96541105f) · [On-chain payment](https://basescan.org/tx/0xd0509818d709457e97b283684b3cc870bb58bb5550148fe9bed7e75c1c5b7d56). Its valid-check badge runs through Jan 10, 2027, subject to its live rules. [Seller catalog](https://agenticrouter.io/sellers/chainpulse-intelligence.risskit20.workers.dev) shows both routes listed and the report purchasable; the $0.075 batch exceeds the standard $0.05 cap. The check assesses response validity, not the correctness of all content. This third-party evaluation is not a contracted customer or repeat commercial use.
+**Independent paid delivery:** On Dec 27, 2026, AgenticRouter purchased a report for 0.02 native Base USDC and marked the answer VALID. [Router paid check](https://agenticrouter.io/apis/chainpulse-validated-transaction-intelligence-report-256ce80752f9c6770d9c664b8459386538680a8ea46bc98f4d4f6eb96541105f) · [On-chain payment](https://basescan.org/tx/0xd0509818d709457e97b283684b3cc870bb58bb5550148fe9bed7e75c1c5b7d56). Its valid-check badge runs through Jan 10, 2027, subject to its live rules. [Seller catalog](https://agenticrouter.io/sellers/chainpulse-intelligence.risskit20.workers.dev) showed both routes listed and the report purchasable at the previous rates. On Dec 28 the batch was repriced to $0.049; marketplace refresh and routing eligibility remain to be confirmed. The check assesses response validity, not the correctness of all content. This third-party evaluation is not a contracted customer or repeat commercial use.
 
 | Method | Endpoint | Price (USDC) |
 |---|---|---:|
 | GET | `/v1/head` | Free |
 | GET | `/v1/preview/{hash}` | Free |
-| POST | `/v1/report` | 0.02 |
-| POST | `/v1/batch` | 0.075 (2–5 unique hashes) |
+| POST | `/v1/report` | 0.015 |
+| POST | `/v1/batch` | 0.049 (2–5 unique hashes) |
+
+
+**Pricing update (Dec 28, 2026):** production Business AF v0.8.6 and ChainPulse v0.2.5 now have all ten advertised paid routes at or below 0.05 USDC. The current live quote is authoritative. Existing npm/PyPI/MCP v0.1.0 packages pin earlier prices and will fail closed on changed routes; use the updated GitHub source for current quotes, not the old release. No new paid settlement test after this pricing change. Marketplace price refresh is pending.
 
 ## Choose the right transaction API
 
-- **Decode a Base transaction hash:** use `/v1/report` for one mined transaction ($0.02 USDC). Inspect reported status, sender/recipient, observed confirmations, receipt fee components and ERC20-style transfer events.
-- **Batch blockchain transaction analysis:** use `/v1/batch` for two to five distinct mined Base hashes ($0.075 USDC); all must be available for a report. This is a limited paid beta, not an asset safety, identity or finality guarantee.
+- **Decode a Base transaction hash:** use `/v1/report` for one mined transaction ($0.015 USDC). Inspect reported status, sender/recipient, observed confirmations, receipt fee components and ERC20-style transfer events.
+- **Batch blockchain transaction analysis:** use `/v1/batch` for two to five distinct mined Base hashes ($0.049 USDC); all must be available for a report. This is a limited paid beta, not an asset safety, identity or finality guarantee.
 - **Verify a USDC transfer against an expected financial ledger entry:** use [ReceiptVerify AF](https://github.com/businessafservices-sys/business-af-agent-utilities) instead. It matches finalized native USDC transfer evidence on Base against expected payer, recipient and amount.
 
 ## Machine-readable marketplace discovery
