@@ -27,6 +27,8 @@ Decode a mined Base blockchain transaction hash into structured transaction stat
 
 ## Start without spending
 
+**New: [free workflow readiness and cost planner](https://github.com/businessafservices-sys/business-af-agent-utilities/tree/main/integration-kit#workflow-readiness-and-exact-cost-planning-new-no-spend).** Node.js 20+, no dependencies, wallet or payment. Estimate exact atomic USDC batch costs and optionally check current ReceiptVerify reference/provider agreement and ChainPulse head with conservative holds and bounded retries. Source and offline tests are public; this is not a live-settlement guarantee.
+
 ```sh
 curl https://chainpulse-intelligence.risskit20.workers.dev/v1/head
 ```
