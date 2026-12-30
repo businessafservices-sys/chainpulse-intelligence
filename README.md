@@ -1,5 +1,7 @@
 # ChainPulse Intelligence
 
+**[Run the no-wallet agent demo](https://github.com/businessafservices-sys/business-af-agent-utilities/blob/main/integration-kit/README.md#run-the-agent-demo)** · Six simulated payment exceptions and two optional free public lookups. No npm install. [Preview a mined Base transaction free](https://chainpulse-intelligence.risskit20.workers.dev/v1/preview/0x791d72adcb55d50d77970f28a6d60a488e85a82323582fcf4ad97015ed13153f)
+
 Decode a mined Base blockchain transaction hash into structured transaction status, receipt gas fee components, observed confirmations and ERC20-style transfer events for AI agents and automation. [Live API](https://chainpulse-intelligence.risskit20.workers.dev/) · [OpenAPI](https://chainpulse-intelligence.risskit20.workers.dev/openapi.json) · [Agent guide](https://chainpulse-intelligence.risskit20.workers.dev/llms.txt).
 
 **[Public trust and verification center](https://github.com/businessafservices-sys/business-af-agent-utilities/blob/main/docs/trust-and-verification.md)** — independently funded delivery records, free reproducible probes, developer verification, known service limits and outstanding enterprise assurance. No implied certification or partnership.
@@ -51,7 +53,7 @@ For payment workflow developers, [the new offline transfer-versus-invoice exampl
 ## Public developer distribution — v0.1.1 Python/MCP; v0.1.0 npm beta
 
 - [Python SDK on PyPI](https://pypi.org/project/businessaf-agent-sdk/0.1.1/) — `python -m pip install businessaf-agent-sdk==0.1.1`
-- [JavaScript SDK on npm](https://www.npmjs.com/package/businessaf-agent-sdk/v/0.1.0) — `npm install businessaf-agent-sdk@beta` (currently resolves to 0.1.0; pin `@0.1.0` for reproducible installs).
+- [JavaScript source with updated price checks](https://github.com/businessafservices-sys/business-af-agent-utilities/tree/main/integration-kit/javascript) — use this for current quotes. The [older npm beta 0.1.0](https://www.npmjs.com/package/businessaf-agent-sdk/v/0.1.0) rejects changed prices. Keep the safeguards enabled.
 - [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.businessafservices-sys%2Fbusinessaf-agent-sdk) — `io.github.businessafservices-sys/businessaf-agent-sdk`, active/latest v0.1.1; local stdio, free-only tools.
 - [MCPRush directory listing](https://mcprush.com/businessafservices-sys/business-af-and-chainpulse-no-spend-mcp) — independently imported local, no-spend MCP server v0.1.0; listing is unclaimed. Directory scanner results are not a security audit or endorsement.
 
