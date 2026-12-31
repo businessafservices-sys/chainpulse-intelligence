@@ -1,5 +1,7 @@
 # ChainPulse Intelligence
 
+**[Buy a transaction report for 0.015 USDC](#first-authorized-report)** · [Free historical preview](https://chainpulse-intelligence.risskit20.workers.dev/v1/preview/0x791d72adcb55d50d77970f28a6d60a488e85a82323582fcf4ad97015ed13153f) · [Current x402 catalog](https://chainpulse-intelligence.risskit20.workers.dev/.well-known/x402)
+
 **[Run the no-wallet agent demo](https://github.com/businessafservices-sys/business-af-agent-utilities/blob/main/integration-kit/README.md#run-the-agent-demo)** · Six simulated payment exceptions and two optional free public lookups. No npm install. [Preview a mined Base transaction free](https://chainpulse-intelligence.risskit20.workers.dev/v1/preview/0x791d72adcb55d50d77970f28a6d60a488e85a82323582fcf4ad97015ed13153f)
 
 Decode a mined Base blockchain transaction hash into structured transaction status, receipt gas fee components, observed confirmations and ERC20-style transfer events for AI agents and automation. [Live API](https://chainpulse-intelligence.risskit20.workers.dev/) · [OpenAPI](https://chainpulse-intelligence.risskit20.workers.dev/openapi.json) · [Agent guide](https://chainpulse-intelligence.risskit20.workers.dev/llms.txt).
@@ -20,7 +22,7 @@ Decode a mined Base blockchain transaction hash into structured transaction stat
 | POST | `/v1/batch` | 0.049 (2–5 unique hashes) |
 
 
-**Pricing update (Dec 28, 2026):** production Business AF v0.8.6 and ChainPulse v0.2.5 now have all ten advertised paid routes at or below 0.05 USDC. The current live quote is authoritative. PyPI and the official MCP Registry now have v0.1.1 publicly verified, including the new price pins. npm beta v0.1.1 is published and independently verified with the updated price pins. Install the beta or pin v0.1.1; the default latest tag remains at v0.1.0. No new paid settlement test after this pricing change. Marketplace price refresh is pending.
+**Pricing update (Dec 28, 2026):** production Business AF v0.8.6 and ChainPulse v0.2.5 now have all ten advertised paid routes at or below 0.05 USDC. The current live quote is authoritative. PyPI and the official MCP Registry now have v0.1.1 publicly verified, including the new price pins. npm beta v0.1.1 is published and independently verified with the updated price pins. Install the beta or pin v0.1.1; the default latest tag remains at v0.1.0. No new paid settlement test after this pricing change. On Dec 31, Agent402 support confirmed its router can purchase all ten updated routes; the separate AgenticRouter price refresh is still pending. This is routing eligibility, not a sale or guarantee of traffic.
 
 ## Choose the right transaction API
 
@@ -30,7 +32,7 @@ Decode a mined Base blockchain transaction hash into structured transaction stat
 
 ## Machine-readable marketplace discovery
 
-[Agent402 seller index](https://agent402.tools/api/index?seller=chainpulse-intelligence.risskit20.workers.dev) lists both paid routes. As a December 24, 2026 snapshot, the $0.02 report was callable through the introductory unproven routing lane; the $0.075 batch remained available to direct buyers but outside that lane. Check the live verdict; indexing and eligibility are not customer adoption, endorsement or a sales guarantee.
+[Agent402 seller index](https://agent402.tools/api/index?seller=chainpulse-intelligence.risskit20.workers.dev) lists both paid routes. On Dec 31, 2026, Agent402 support confirmed both routes are purchasable at the updated prices (report 0.015 USDC and batch 0.049 USDC). Its `settlement_required` status refers to proven-seller qualification, not a purchase blocker. Check the live verdict; indexing and eligibility are not customer adoption, endorsement or a sales guarantee.
 
 ## Start without spending
 
@@ -41,6 +43,21 @@ curl https://chainpulse-intelligence.risskit20.workers.dev/v1/head
 ```
 
 Check the free preview for the transaction before purchasing. POST `/v1/report` with a JSON object containing `hash`, or `/v1/batch` with a JSON `hashes` array. Consult OpenAPI for the exact input schema. An unsigned POST returns the payment quote; inspect it and use an authorized x402 client with the quoted spend cap. If settlement is pending, retry the identical signed request; never blindly sign a replacement. Reports include receipt status, observed confirmations, fee components, and ERC-20-style transfer events. They do not guarantee finality, identity, asset safety, or trading outcomes.
+
+## First authorized report
+
+This optional Bash example uses a fixed public historical hash. It requires Node/npm and an explicitly funded, authorized AgentCash wallet. First inspect the input contract; the second command can spend up to 0.015 USDC and should only be run with approval. No automatic retry after an uncertain result.
+
+```bash
+# Free: inspect route requirements
+npx agentcash@latest check https://chainpulse-intelligence.risskit20.workers.dev/v1/report
+# Optional paid call: only after authorizing the quoted Base USDC amount
+npx agentcash@latest fetch https://chainpulse-intelligence.risskit20.workers.dev/v1/report \
+  -m POST -b '{"hash":"0x791d72adcb55d50d77970f28a6d60a488e85a82323582fcf4ad97015ed13153f"}' \
+  --payment-protocol x402 --payment-network base --max-amount 0.015
+```
+
+Check the returned result and separate payment receipt. Keep the transaction being investigated distinct from the x402 fee settlement transaction. If uncertain, reconcile the original authorization rather than signing a new one.
 
 Questions: businessaf.services@gmail.com. This repository contains public integration documentation, not the proprietary server implementation.
 
@@ -55,7 +72,9 @@ For payment workflow developers, [the new offline transfer-versus-invoice exampl
 - [Python SDK on PyPI](https://pypi.org/project/businessaf-agent-sdk/0.1.1/) — `python -m pip install businessaf-agent-sdk==0.1.1`
 - [JavaScript SDK on npm](https://www.npmjs.com/package/businessaf-agent-sdk/v/0.1.1) — `npm install businessaf-agent-sdk@0.1.1` (or `@beta`). Default `latest` remains 0.1.0. Keep the payment safeguards enabled.
 - [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.businessafservices-sys%2Fbusinessaf-agent-sdk) — `io.github.businessafservices-sys/businessaf-agent-sdk`, active/latest v0.1.1; local stdio, free-only tools.
-- [MCPRush directory listing](https://mcprush.com/businessafservices-sys/business-af-and-chainpulse-no-spend-mcp) — independently imported local, no-spend MCP server v0.1.0; listing is unclaimed. Directory scanner results are not a security audit or endorsement.
+- [MCPRush directory listing](https://mcprush.com/businessafservices-sys/business-af-and-chainpulse-no-spend-mcp) — independently imported local, no-spend MCP server v0.1.1 (refresh confirmed by MCPRush Dec 31); listing is unclaimed. Directory scanner results are not a security audit or endorsement.
+
+- [Agents Index](https://agentsindex.org/agents/io-github-businessafservices-sys-businessaf-agent-sdk/) — free, reviewed local MCP listing v0.1.1; ownership badge pending. No hosted wallet or payment access.
 
 - [M8ven Trust Index](https://m8ven.ai/mcp/businessafservices-sys/business-af-agent-utilities) — the shared source repository is a Verified Publisher as of Dec 26, 2026. Grade B (Emerging), upgraded from Grade C; no concerning findings in the Dec 27 source snapshot at commit 287e58d. This is a repository ownership check and source snapshot, not certification of an installed package. Explicit safety annotations for all eight MCP tools are included in the published Python/MCP v0.1.1 release.
 
